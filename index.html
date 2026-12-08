@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#78002F" />
+  <meta name="description" content="Yummy Snacks — Good Food, Good Mood! Freshly baked meat pies, doughnuts, milky donuts, cakes and assorted snacks in Dutse, Jigawa State. Order online and checkout on WhatsApp." />
+  <title>Yummy Snacks — Good Food, Good Mood!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/promo.jpg" />
+</head>
+<body>
+
+  <!-- ===== Top ribbon ===== -->
+  <div class="top-ribbon">
+    <p>🚚 Freshly baked daily in Dutse · Order on WhatsApp for fast delivery · <a href="tel:08103522863">08103522863</a></p>
+  </div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Yummy Snacks home">
+        <span class="brand-mark">YS</span>
+        <span class="brand-text">
+          <span class="brand-name">Yummy Snacks</span>
+          <span class="brand-sub">Good Food · Good Mood</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M6.08 14l-.27-1.5h11.3a2 2 0 0 0 1.95-1.55l1.5-6A2 2 0 0 0 18.6 2.5H5.21l-.42-2H1v2h2.06l2.68 13.42A2 2 0 0 0 7.7 17.5h10.8v-2H7.42z"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#menu" class="btn btn-order nav-order">Order Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image:url('assets/hero.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow">Welcome to Yummy Snacks</p>
+      <h1 class="hero-title">Good Food<span class="dot">…</span> Good Mood!</h1>
+      <h2 class="hero-brand">Yummy Snacks</h2>
+      <p class="hero-tagline">Snacks that hit different!</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-gold">Explore the Menu</a>
+        <a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>100%</strong><span>Freshly Baked</span></li>
+        <li><strong>5★</strong><span>Local Favourite</span></li>
+        <li><strong>Fast</strong><span>Dutse Delivery</span></li>
+      </ul>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ===== Menu ===== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our Menu</p>
+        <h2 class="section-title">Pick Your Craving</h2>
+        <p class="section-sub">Every snack is baked fresh in our Dutse kitchen. Prices are editable — tap any price to set yours before adding to cart.</p>
+      </div>
+
+      <div class="menu-toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+          <input type="search" id="searchInput" placeholder="Search snacks… (e.g. meat pie, donut, cake)" aria-label="Search snacks" />
+        </div>
+        <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter by category">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="meat-pie">Meat Pie</button>
+          <button class="chip" data-filter="doughnuts">Doughnuts</button>
+          <button class="chip" data-filter="milky-donut">Milky Donut</button>
+          <button class="chip" data-filter="cakes">Cakes</button>
+          <button class="chip" data-filter="other-snacks">Other Snacks</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Meat Pie -->
+        <article class="product-card" data-category="meat-pie" data-id="meat-pie" data-name="Meat Pie" data-img="assets/meatpie.jpg">
+          <div class="product-media">
+            <img src="assets/meatpie.jpg" alt="Nigerian meat pie" loading="lazy" />
+            <span class="product-tag">Meat Pie</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Meat Pie</h3>
+            <p class="product-desc">Flaky golden pastry stuffed with spiced minced meat and fresh vegetables. A classic Nigerian comfort bite.</p>
+            <div class="price-row">
+              <div class="price-field">
+                <label>Price <em>(editable)</em></label>
+                <span class="price-input">
+                  <span class="naira">₦</span>
+                  <input type="number" class="price-input-el" value="500" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Meat Pie" />
+                </span>
+              </div>
+              <button class="btn btn-add add-to-cart" data-id="meat-pie">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Doughnuts -->
+        <article class="product-card" data-category="doughnuts" data-id="doughnuts" data-name="Doughnuts" data-img="assets/doughnuts.jpg">
+          <div class="product-media">
+            <img src="assets/doughnuts.jpg" alt="Glazed doughnuts" loading="lazy" />
+            <span class="product-tag">Doughnuts</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Doughnuts</h3>
+            <p class="product-desc">Pillowy-soft ring doughnuts glazed and dusted with colourful sprinkles. Light, sweet and impossible to eat just one.</p>
+            <div class="price-row">
+              <div class="price-field">
+                <label>Price <em>(editable)</em></label>
+                <span class="price-input">
+                  <span class="naira">₦</span>
+                  <input type="number" class="price-input-el" value="300" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Doughnuts" />
+                </span>
+              </div>
+              <button class="btn btn-add add-to-cart" data-id="doughnuts">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Milky Donut -->
+        <article class="product-card" data-category="milky-donut" data-id="milky-donut" data-name="Milky Donut" data-img="assets/milkydonut.jpg">
+          <div class="product-media">
+            <img src="assets/milkydonut.jpg" alt="Milky cream-filled donut" loading="lazy" />
+            <span class="product-tag">Milky Donut</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Milky Donut</h3>
+            <p class="product-desc">A filled donut oozing rich milky cream under a glossy chocolate crown. The ultimate melt-in-the-mouth treat.</p>
+            <div class="price-row">
+              <div class="price-field">
+                <label>Price <em>(editable)</em></label>
+                <span class="price-input">
+                  <span class="naira">₦</span>
+                  <input type="number" class="price-input-el" value="400" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Milky Donut" />
+                </span>
+              </div>
+              <button class="btn btn-add add-to-cart" data-id="milky-donut">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cakes -->
+        <article class="product-card" data-category="cakes" data-id="cakes" data-name="Cakes" data-img="assets/cakes.jpg">
+          <div class="product-media">
+            <img src="assets/cakes.jpg" alt="Freshly baked cake slice" loading="lazy" />
+            <span class="product-tag">Cakes</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Cakes</h3>
+            <p class="product-desc">Moist celebration cakes baked to order in assorted flavours — vanilla, chocolate, fruit and more. Perfect for every occasion.</p>
+            <div class="price-row">
+              <div class="price-field">
+                <label>Price <em>(editable)</em></label>
+                <span class="price-input">
+                  <span class="naira">₦</span>
+                  <input type="number" class="price-input-el" value="1500" min="0" step="100" inputmode="numeric" aria-label="Price in naira for Cakes" />
+                </span>
+              </div>
+              <button class="btn btn-add add-to-cart" data-id="cakes">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Other Snacks -->
+        <article class="product-card" data-category="other-snacks" data-id="other-snacks" data-name="Other Snacks" data-img="assets/othersnacks.jpg">
+          <div class="product-media">
+            <img src="assets/othersnacks.jpg" alt="Assorted Nigerian snacks" loading="lazy" />
+            <span class="product-tag">Other Snacks</span>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">Other Snacks</h3>
+            <p class="product-desc">Puff-puff, egg rolls, buns, samosas and a rotating selection of homemade bites. Ask what's fresh today!</p>
+            <div class="price-row">
+              <div class="price-field">
+                <label>Price <em>(editable)</em></label>
+                <span class="price-input">
+                  <span class="naira">₦</span>
+                  <input type="number" class="price-input-el" value="200" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Other Snacks" />
+                </span>
+              </div>
+              <button class="btn btn-add add-to-cart" data-id="other-snacks">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- empty state -->
+        <p class="empty-state" id="emptyState" hidden>No snacks match your search. Try another word or category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-media">
+        <img src="assets/about.jpg" alt="Baker at Yummy Snacks decorating a cake" loading="lazy" />
+        <div class="about-badge">
+          <span class="about-badge-num">100%</span>
+          <span class="about-badge-txt">Freshly baked in Dutse</span>
+        </div>
+      </div>
+      <div class="about-body">
+        <p class="eyebrow">About Yummy Snacks</p>
+        <h2 class="section-title">A little bakery with a big heart</h2>
+        <p>Yummy Snacks is a homegrown bakery in Dutse, Jigawa State, born from a simple belief: good food puts people in a good mood. From our kitchen at Bullori, Ending of Third Gate, we bake every pie, doughnut and cake the way we'd make it for family — with fresh ingredients, generous portions and real care.</p>
+        <p>Whether you're grabbing a quick milky donut on the way to work, ordering a cake for a celebration, or treating the office to a snack box, we make it easy: browse the menu, set your prices, fill your cart and check out straight to our WhatsApp. We confirm, bake and deliver — fresh to your door.</p>
+        <ul class="about-list">
+          <li><span>✓</span> Baked fresh every morning</li>
+          <li><span>✓</span> Made-to-order cakes &amp; snack boxes</li>
+          <li><span>✓</span> Friendly delivery across Dutse</li>
+          <li><span>✓</span> Order in seconds on WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why choose us ===== -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Choose Us</p>
+        <h2 class="section-title">The Yummy Snacks promise</h2>
+        <p class="section-sub">Four reasons our customers in Dutse keep coming back for more.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-icon">🥐</div>
+          <h3>Freshly Baked Daily</h3>
+          <p>Nothing sits around. Our pies and doughnuts are baked each morning so you always get them soft, warm and fragrant.</p>
+        </article>
+        <article class="why-card">
+          <div class="why-icon">🎨</div>
+          <h3>Made With Love</h3>
+          <p>Every recipe is homemade and hand-finished — from the spiced meat pie filling to the glossy chocolate on our milky donuts.</p>
+        </article>
+        <article class="why-card">
+          <div class="why-icon">🛵</div>
+          <h3>Fast Local Delivery</h3>
+          <p>Based at Bullori, Ending of Third Gate in Dutse, we deliver snacks and celebration cakes quickly across Jigawa State.</p>
+        </article>
+        <article class="why-card">
+          <div class="why-icon">💬</div>
+          <h3>Easy WhatsApp Orders</h3>
+          <p>Build your cart, fill in your details and send the full order to our WhatsApp in one tap. We confirm and you relax.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Promo banner ===== -->
+  <section class="promo">
+    <div class="promo-bg" style="background-image:url('assets/promo.jpg')"></div>
+    <div class="promo-overlay"></div>
+    <div class="container promo-content">
+      <p class="promo-eyebrow">Limited time treat</p>
+      <h2 class="promo-title">Sweet deals, baked fresh daily</h2>
+      <p class="promo-text">Mix and match your favourite snacks and send your order on WhatsApp — we'll bake it fresh and deliver across Dutse. Ask about our party packs and custom cakes!</p>
+      <a href="#menu" class="btn btn-gold">Build Your Order</a>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="section-title">Visit or order from Yummy Snacks</h2>
+        <p class="section-sub">We're in Dutse, Jigawa State. Call, WhatsApp or drop by — we'd love to feed you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3>Our Location</h3>
+          <p>Bullori, Ending of Third Gate<br/>Dutse, Jigawa State, Nigeria</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h3>Call Us</h3>
+          <p><a href="tel:08103522863">08103522863</a><br/>Mon – Sat · 8am – 8pm</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <h3>WhatsApp Orders</h3>
+          <p><a href="https://wa.me/2348103522863" target="_blank" rel="noopener">+234 810 352 2863</a><br/>Send your cart in one tap</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🍰</div>
+          <h3>Custom Orders</h3>
+          <p>Cakes &amp; party snack boxes<br/>made to order — just ask!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">YS</span>
+        <div>
+          <span class="brand-name">Yummy Snacks</span>
+          <p>Good Food · Good Mood. Freshly baked snacks, donuts and cakes in Dutse, Jigawa State.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Our Menu</h4>
+        <a href="#menu">Meat Pie</a>
+        <a href="#menu">Doughnuts</a>
+        <a href="#menu">Milky Donut</a>
+        <a href="#menu">Cakes</a>
+        <a href="#menu">Other Snacks</a>
+      </div>
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <p class="footer-line">Bullori, Ending of Third Gate, Dutse, Jigawa State</p>
+        <a href="tel:08103522863">📞 08103522863</a>
+        <a href="https://wa.me/2348103522863" target="_blank" rel="noopener">💬 WhatsApp +234 810 352 2863</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="year"></span> Yummy Snacks. All rights reserved.</p>
+        <p>Made with 🩷 in Dutse, Jigawa State.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Floating WhatsApp ===== -->
+  <a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3m0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7.7.7-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8m5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s.1-.4 0-.5-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3"/></svg>
+  </a>
+
+  <!-- ===== Cart drawer ===== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty.<br/>Add some yummy snacks to get started!</p>
+      <ul class="cart-items" id="cartItems"></ul>
+    </div>
+    <div class="cart-foot" id="cartFoot" hidden>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₦0</span>
+      </div>
+      <button class="btn btn-gold btn-block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== Checkout modal ===== -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="checkoutClose" aria-label="Close checkout">&times;</button>
+      <h3 id="checkoutTitle" class="modal-title">Checkout</h3>
+      <p class="modal-sub">Confirm your details and we'll send the full order to Yummy Snacks on WhatsApp.</p>
+      <form id="checkoutForm" novalidate>
+        <div class="field">
+          <label for="custName">Full Name <span class="req">*</span></label>
+          <input type="text" id="custName" name="name" placeholder="e.g. Aisha Bello" autocomplete="name" required />
+          <small class="err" data-for="custName"></small>
+        </div>
+        <div class="field">
+          <label for="custPhone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="custPhone" name="phone" placeholder="e.g. 08012345678" autocomplete="tel" required />
+          <small class="err" data-for="custPhone"></small>
+        </div>
+        <div class="field">
+          <label for="custAddress">Delivery Address <span class="req">*</span></label>
+          <textarea id="custAddress" name="address" rows="3" placeholder="House no, street, area, landmark in/near Dutse" required></textarea>
+          <small class="err" data-for="custAddress"></small>
+        </div>
+        <div class="field">
+          <label for="custInstr">Order Instructions (optional)</label>
+          <textarea id="custInstr" name="instructions" rows="2" placeholder="Delivery time, extra notes, allergies, etc."></textarea>
+        </div>
+
+        <div class="order-summary" id="orderSummary"></div>
+
+        <div class="modal-total">
+          <span>Order Total</span>
+          <span id="modalTotal">₦0</span>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block" id="placeOrderBtn">Place Order on WhatsApp</button>
+        <p class="form-note">By placing your order you'll be redirected to WhatsApp to confirm with Yummy Snacks.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
