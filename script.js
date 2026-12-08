@@ -13,6 +13,13 @@
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   const formatNaira = (n) => "₦" + Number(n || 0).toLocaleString("en-NG");
+  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char]);
 
   function toast(msg) {
     const t = $("#toast");
@@ -30,8 +37,30 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const data = raw ? JSON.parse(raw) : [];
-      return Array.isArray(data) ? data : [];
-    } catch (e) {
+      if (!Array.isArray(data)) {
+        localStorage.removeItem(STORAGE_KEY);
+        toast("Saved cart data was invalid and has been cleared.");
+        return [];
+      }
+
+      const cards = $$(".product-card");
+      return data.reduce((items, item) => {
+        if (!item || typeof item.id !== "string") return items;
+        const card = cards.find((candidate) => candidate.getAttribute("data-id") === item.id);
+        const qty = Number(item.qty);
+        const price = Number(item.price);
+        if (!card || !Number.isInteger(qty) || qty < 1 || !Number.isFinite(price) || price < 0) return items;
+        items.push({
+          id: item.id,
+          name: card.getAttribute("data-name") || "Snack",
+          price,
+          qty,
+          img: card.getAttribute("data-img") || "",
+        });
+        return items;
+      }, []);
+    } catch {
+      toast("Saved cart data could not be read.");
       return [];
     }
   }
@@ -39,8 +68,10 @@
   function saveCart() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch (e) {
-      /* storage may be unavailable; ignore */
+      return true;
+    } catch {
+      toast("Cart updated, but could not be saved on this device.");
+      return false;
     }
   }
 
@@ -82,10 +113,10 @@
     } else {
       cart.push({ id, name, price, qty: 1, img });
     }
-    saveCart();
+    const saved = saveCart();
     updateCartUI();
     bumpBadge();
-    toast(`${name} added to cart`);
+    toast(saved ? `${name} added to cart` : "Cart updated, but could not be saved on this device.");
   }
 
   function changeQty(id, delta) {
@@ -102,15 +133,9 @@
 
   function removeItem(id) {
     cart = cart.filter((i) => i.id !== id);
-    saveCart();
+    const saved = saveCart();
     updateCartUI();
-    toast("Item removed");
-  }
-
-  function clearCart() {
-    cart = [];
-    saveCart();
-    updateCartUI();
+    toast(saved ? "Item removed" : "Item removed, but could not be saved on this device.");
   }
 
   /* ---------- Cart UI ---------- */
@@ -145,10 +170,10 @@
 
   function renderCartItem(item) {
     const line = item.qty * item.price;
-    const safeName = item.name.replace(/</g, "&lt;");
+    const safeName = escapeHTML(item.name);
     return `
-      <li class="cart-item" data-id="${item.id}">
-        <img src="${item.img}" alt="${safeName}" />
+      <li class="cart-item" data-id="${escapeHTML(item.id)}">
+        <img src="${escapeHTML(item.img)}" alt="${safeName}" width="64" height="64" />
         <div class="cart-item-info">
           <div class="cart-item-name">${safeName}</div>
           <div class="cart-item-price">${formatNaira(item.price)} each</div>
@@ -203,7 +228,7 @@
     if (!wrap) return;
     if (!cart.length) { wrap.innerHTML = ""; return; }
     const rows = cart.map((i) =>
-      `<div class="order-summary-row"><span>${i.name} × ${i.qty}</span><span>${formatNaira(i.qty * i.price)}</span></div>`
+      `<div class="order-summary-row"><span>${escapeHTML(i.name)} × ${i.qty}</span><span>${formatNaira(i.qty * i.price)}</span></div>`
     ).join("");
     wrap.innerHTML = `<h4>Order Summary</h4>${rows}`;
   }
@@ -281,16 +306,13 @@
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const win = window.open(url, "_blank");
     if (!win) {
-      toast("Pop-up blocked — please allow pop-ups and tap again");
-      // still provide a clickable fallback
-      const fb = document.createElement("a");
-      fb.href = url; fb.target = "_blank"; fb.rel = "noopener";
-      document.body.appendChild(fb); fb.click(); fb.remove();
+      toast("Opening WhatsApp in this tab because the pop-up was blocked.");
+      window.location.assign(url);
       return;
     }
-    toast("Order sent! We'll confirm on WhatsApp 🎉");
+    win.opener = null;
     closeCheckout();
-    clearCart();
+    toast("WhatsApp opened. Send your order there; your cart is kept here.");
   }
 
   /* ---------- Search & filter ---------- */
@@ -408,6 +430,7 @@
       chip.addEventListener("click", () => {
         chips.forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
         currentFilter = chip.getAttribute("data-filter");
         filterCards();
       });

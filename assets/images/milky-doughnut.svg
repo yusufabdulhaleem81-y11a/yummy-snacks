@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#FFF8F5"/><stop offset="1" stop-color="#FFB6D9"/></linearGradient>
+    <linearGradient id="bread" x2="0" y2="1"><stop stop-color="#FFD978"/><stop offset="1" stop-color="#C96C35"/></linearGradient>
+    <linearGradient id="choc" x2="0" y2="1"><stop stop-color="#8E452B"/><stop offset="1" stop-color="#450019"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="245" fill="#FFC928" opacity=".18"/>
+  <ellipse cx="400" cy="436" rx="245" ry="66" fill="#E8B7C7"/>
+  <ellipse cx="400" cy="410" rx="252" ry="70" fill="#FFF8F5"/>
+  <path d="M203 353q-42-102 21-180 62-77 176-68 139 5 197 99 53 89-11 184-51 73-181 73-148 0-202-108z" fill="url(#bread)"/>
+  <path d="M217 286q4-117 121-168 125-55 224 15 62 44 63 108-39 24-66 5-27 53-61 24-34 56-68 24-36 56-69 26-44 55-75 7-41-10-69-41z" fill="url(#choc)"/>
+  <path d="M268 232q95-95 206-42" fill="none" stroke="#B96B4A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M283 348q115-37 229 0v45q-114 54-229 0z" fill="#FFF8F5"/>
+  <path d="M297 369q99-28 201 0" fill="none" stroke="#FFF2DE" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#FFC928"><circle cx="330" cy="211" r="8"/><circle cx="431" cy="184" r="7"/><circle cx="513" cy="245" r="8"/><circle cx="374" cy="271" r="6"/></g>
+</svg>

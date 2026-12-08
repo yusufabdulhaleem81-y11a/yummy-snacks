@@ -267,7 +267,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .search-wrap svg { color: var(--pink); flex-shrink: 0; }
 .search-wrap input { border: none; outline: none; background: transparent; width: 100%; font-size: .95rem; padding-left: .5rem; color: var(--ink); }
 
-.filter-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 0; max-width: 100%; }
 .chip {
   padding: .5rem 1rem; border-radius: var(--radius-pill);
   background: var(--white); color: var(--burgundy);
