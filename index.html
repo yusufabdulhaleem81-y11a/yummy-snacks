@@ -13,7 +13,7 @@
 
   <!-- ===== Top ribbon ===== -->
   <div class="top-ribbon">
-    <p>🚚 Freshly baked daily in Dutse · Order on WhatsApp for fast delivery · <a href="tel:08103522863">08103522863</a></p>
+    <p><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg> Freshly baked daily in Dutse · Order on WhatsApp for fast delivery · <a href="tel:08103522863">08103522863</a></p>
   </div>
 
   <!-- ===== Navbar ===== -->
@@ -37,37 +37,76 @@
 
       <div class="nav-actions">
         <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-controls="cartDrawer">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M6.08 14l-.27-1.5h11.3a2 2 0 0 0 1.95-1.55l1.5-6A2 2 0 0 0 18.6 2.5H5.21l-.42-2H1v2h2.06l2.68 13.42A2 2 0 0 0 7.7 17.5h10.8v-2H7.42z"/></svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
           <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
         </button>
         <a href="#menu" class="btn btn-order nav-order">Order Now</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
-          <span></span><span></span><span></span>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+          <svg class="ui-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="ui-icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <!-- ===== Hero ===== -->
-  <section class="hero" id="home">
-    <div class="hero-bg" style="background-image:url('assets/images/hero-bakery.svg')"></div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <p class="hero-eyebrow">Welcome to Yummy Snacks</p>
-      <h1 class="hero-title">Good Food<span class="dot">…</span> Good Mood!</h1>
-      <h2 class="hero-brand">Yummy Snacks</h2>
-      <p class="hero-tagline">Snacks that hit different!</p>
-      <div class="hero-actions">
-        <a href="#menu" class="btn btn-gold">Explore the Menu</a>
-        <a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a>
-      </div>
-      <ul class="hero-stats">
-        <li><strong>100%</strong><span>Freshly Baked</span></li>
-        <li><strong>5★</strong><span>Local Favourite</span></li>
-        <li><strong>Fast</strong><span>Dutse Delivery</span></li>
-      </ul>
+  <section class="hero" id="home" role="region" aria-roledescription="carousel" aria-label="Featured Yummy Snacks">
+    <div class="hero-slides" id="heroSlides" aria-live="off">
+      <article class="hero-slide is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 4: Nigerian meat pies">
+        <img class="hero-photo" src="assets/images/northern-nigerian-meat-pies.jpg" alt="Freshly baked golden Nigerian meat pies" fetchpriority="high" />
+        <div class="container hero-content">
+          <p class="hero-eyebrow">Fresh from our Dutse kitchen</p>
+          <h1 class="hero-title">Nigerian Meat Pies<span class="dot">.</span></h1>
+          <h2 class="hero-brand">Yummy Snacks</h2>
+          <p class="hero-tagline">Flaky, savoury and baked fresh every day.</p>
+          <div class="hero-actions"><a href="#menu" class="btn btn-gold" data-carousel-filter="meat-pie">Shop Meat Pies</a><a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="hero-slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="2 of 4: Glazed doughnuts" aria-hidden="true">
+        <img class="hero-photo" src="assets/images/glazed-doughnuts.jpg" alt="Assorted chocolate and iced doughnuts on a serving stand" loading="lazy" />
+        <div class="container hero-content">
+          <p class="hero-eyebrow">A little sweetness goes a long way</p>
+          <h2 class="hero-title">Glazed Doughnuts<span class="dot">.</span></h2>
+          <h3 class="hero-brand">Soft, sweet, joyful</h3>
+          <p class="hero-tagline">Hand-finished treats for every kind of day.</p>
+          <div class="hero-actions"><a href="#menu" class="btn btn-gold" data-carousel-filter="doughnuts">Shop Doughnuts</a><a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="hero-slide" data-slide="2" role="group" aria-roledescription="slide" aria-label="3 of 4: Celebration cakes" aria-hidden="true">
+        <img class="hero-photo" src="assets/images/celebration-cake.jpg" alt="Pink-frosted celebration cake decorated with sprinkles" loading="lazy" />
+        <div class="container hero-content">
+          <p class="hero-eyebrow">Make every moment memorable</p>
+          <h2 class="hero-title">Cakes for Every Celebration<span class="dot">.</span></h2>
+          <h3 class="hero-brand">Made just for you</h3>
+          <p class="hero-tagline">Beautiful, freshly baked cakes made to order.</p>
+          <div class="hero-actions"><a href="#menu" class="btn btn-gold" data-carousel-filter="cakes">Explore Cakes</a><a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="hero-slide" data-slide="3" role="group" aria-roledescription="slide" aria-label="4 of 4: Assorted Nigerian snacks" aria-hidden="true">
+        <img class="hero-photo" src="assets/images/nigerian-puff-puff.jpg" alt="Golden Nigerian puff-puff, freshly fried and ready to share" loading="lazy" />
+        <div class="container hero-content">
+          <p class="hero-eyebrow">A favourite for sharing</p>
+          <h2 class="hero-title">Assorted Nigerian Snacks<span class="dot">.</span></h2>
+          <h3 class="hero-brand">Something for everyone</h3>
+          <p class="hero-tagline">Puff-puff, egg rolls, buns and more.</p>
+          <div class="hero-actions"><a href="#menu" class="btn btn-gold" data-carousel-filter="other-snacks">Browse All Snacks</a><a href="https://wa.me/2348103522863" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a></div>
+        </div>
+      </article>
     </div>
-    <div class="hero-scroll" aria-hidden="true"><span></span></div>
+    <div class="hero-controls" aria-label="Carousel controls">
+      <button class="hero-control" id="heroPrevious" type="button" aria-label="Previous slide"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="hero-dots" id="heroDots" role="group" aria-label="Choose a slide">
+        <button class="hero-dot is-active" type="button" aria-label="Show slide 1: Meat pies" aria-pressed="true"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 2: Doughnuts" aria-pressed="false"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 3: Cakes" aria-pressed="false"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 4: Assorted snacks" aria-pressed="false"></button>
+      </div>
+      <button class="hero-control" id="heroNext" type="button" aria-label="Next slide"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="hero-control hero-pause" id="heroPause" type="button" aria-label="Pause slideshow" aria-pressed="false">
+        <svg class="ui-icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+        <svg class="ui-icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
+      </button>
+    </div>
   </section>
 
   <!-- ===== Menu ===== -->
@@ -76,12 +115,12 @@
       <div class="section-head">
         <p class="eyebrow">Our Menu</p>
         <h2 class="section-title">Pick Your Craving</h2>
-        <p class="section-sub">Every snack is baked fresh in our Dutse kitchen. Prices are editable — tap any price to set yours before adding to cart.</p>
+        <p class="section-sub">Browse our freshly baked favourites, choose your quantities and send your order on WhatsApp.</p>
       </div>
 
       <div class="menu-toolbar">
         <div class="search-wrap">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
           <input type="search" id="searchInput" placeholder="Search snacks… (e.g. meat pie, donut, cake)" aria-label="Search snacks" />
         </div>
         <div class="filter-chips" id="filterChips" role="group" aria-label="Filter by category">
@@ -97,112 +136,67 @@
       <div class="products-grid" id="productsGrid">
 
         <!-- Meat Pie -->
-        <article class="product-card" data-category="meat-pie" data-id="meat-pie" data-name="Meat Pie" data-img="assets/images/meat-pie.svg">
+        <article class="product-card" data-category="meat-pie" data-id="meat-pie" data-name="Meat Pie" data-img="assets/images/northern-nigerian-meat-pies.jpg">
           <div class="product-media">
-            <img src="assets/images/meat-pie.svg" alt="Golden Nigerian meat pie on a plate" width="800" height="600" loading="lazy" />
+            <img src="assets/images/northern-nigerian-meat-pies.jpg" alt="Freshly baked golden Nigerian meat pies" width="800" height="600" loading="lazy" />
             <span class="product-tag">Meat Pie</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Meat Pie</h3>
             <p class="product-desc">Flaky golden pastry stuffed with spiced minced meat and fresh vegetables. A classic Nigerian comfort bite.</p>
-            <div class="price-row">
-              <div class="price-field">
-                <label>Price <em>(editable)</em></label>
-                <span class="price-input">
-                  <span class="naira">₦</span>
-                  <input type="number" class="price-input-el" value="500" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Meat Pie" />
-                </span>
-              </div>
-              <button class="btn btn-add add-to-cart" data-id="meat-pie">Add to Cart</button>
-            </div>
+            <button class="btn btn-add add-to-cart" data-id="meat-pie">Add to Cart</button>
           </div>
         </article>
 
         <!-- Doughnuts -->
-        <article class="product-card" data-category="doughnuts" data-id="doughnuts" data-name="Doughnuts" data-img="assets/images/doughnuts.svg">
+        <article class="product-card" data-category="doughnuts" data-id="doughnuts" data-name="Doughnuts" data-img="assets/images/glazed-doughnuts.jpg">
           <div class="product-media">
-            <img src="assets/images/doughnuts.svg" alt="Pink glazed ring doughnuts with sprinkles" width="800" height="600" loading="lazy" />
+            <img src="assets/images/glazed-doughnuts.jpg" alt="Assorted glazed doughnuts with chocolate and icing" width="800" height="600" loading="lazy" />
             <span class="product-tag">Doughnuts</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Doughnuts</h3>
             <p class="product-desc">Pillowy-soft ring doughnuts glazed and dusted with colourful sprinkles. Light, sweet and impossible to eat just one.</p>
-            <div class="price-row">
-              <div class="price-field">
-                <label>Price <em>(editable)</em></label>
-                <span class="price-input">
-                  <span class="naira">₦</span>
-                  <input type="number" class="price-input-el" value="300" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Doughnuts" />
-                </span>
-              </div>
-              <button class="btn btn-add add-to-cart" data-id="doughnuts">Add to Cart</button>
-            </div>
+            <button class="btn btn-add add-to-cart" data-id="doughnuts">Add to Cart</button>
           </div>
         </article>
 
         <!-- Milky Donut -->
-        <article class="product-card" data-category="milky-donut" data-id="milky-donut" data-name="Milky Donut" data-img="assets/images/milky-doughnut.svg">
+        <article class="product-card" data-category="milky-donut" data-id="milky-donut" data-name="Milky Donut" data-img="assets/images/milky-doughnut.jpg">
           <div class="product-media">
-            <img src="assets/images/milky-doughnut.svg" alt="Chocolate-topped doughnut filled with milky cream" width="800" height="600" loading="lazy" />
+            <img src="assets/images/milky-doughnut.jpg" alt="Chocolate-glazed doughnuts with colourful sprinkles" width="800" height="600" loading="lazy" />
             <span class="product-tag">Milky Donut</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Milky Donut</h3>
             <p class="product-desc">A filled donut oozing rich milky cream under a glossy chocolate crown. The ultimate melt-in-the-mouth treat.</p>
-            <div class="price-row">
-              <div class="price-field">
-                <label>Price <em>(editable)</em></label>
-                <span class="price-input">
-                  <span class="naira">₦</span>
-                  <input type="number" class="price-input-el" value="400" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Milky Donut" />
-                </span>
-              </div>
-              <button class="btn btn-add add-to-cart" data-id="milky-donut">Add to Cart</button>
-            </div>
+            <button class="btn btn-add add-to-cart" data-id="milky-donut">Add to Cart</button>
           </div>
         </article>
 
         <!-- Cakes -->
-        <article class="product-card" data-category="cakes" data-id="cakes" data-name="Cakes" data-img="assets/images/cake.svg">
+        <article class="product-card" data-category="cakes" data-id="cakes" data-name="Cakes" data-img="assets/images/celebration-cake.jpg">
           <div class="product-media">
-            <img src="assets/images/cake.svg" alt="Pink celebration cake with cream and berries" width="800" height="600" loading="lazy" />
+            <img src="assets/images/celebration-cake.jpg" alt="Pink-frosted celebration cake with sprinkles" width="800" height="600" loading="lazy" />
             <span class="product-tag">Cakes</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Cakes</h3>
             <p class="product-desc">Moist celebration cakes baked to order in assorted flavours — vanilla, chocolate, fruit and more. Perfect for every occasion.</p>
-            <div class="price-row">
-              <div class="price-field">
-                <label>Price <em>(editable)</em></label>
-                <span class="price-input">
-                  <span class="naira">₦</span>
-                  <input type="number" class="price-input-el" value="1500" min="0" step="100" inputmode="numeric" aria-label="Price in naira for Cakes" />
-                </span>
-              </div>
-              <button class="btn btn-add add-to-cart" data-id="cakes">Add to Cart</button>
-            </div>
+            <button class="btn btn-add add-to-cart" data-id="cakes">Add to Cart</button>
           </div>
         </article>
 
         <!-- Other Snacks -->
-        <article class="product-card" data-category="other-snacks" data-id="other-snacks" data-name="Other Snacks" data-img="assets/images/snacks.svg">
+        <article class="product-card" data-category="other-snacks" data-id="other-snacks" data-name="Other Snacks" data-img="assets/images/nigerian-puff-puff.jpg">
           <div class="product-media">
-            <img src="assets/images/snacks.svg" alt="Assorted golden Nigerian snacks including puff-puff and samosa" width="800" height="600" loading="lazy" />
+            <img src="assets/images/nigerian-puff-puff.jpg" alt="Golden Nigerian puff-puff snacks" width="800" height="600" loading="lazy" />
             <span class="product-tag">Other Snacks</span>
           </div>
           <div class="product-body">
             <h3 class="product-title">Other Snacks</h3>
             <p class="product-desc">Puff-puff, egg rolls, buns, samosas and a rotating selection of homemade bites. Ask what's fresh today!</p>
-            <div class="price-row">
-              <div class="price-field">
-                <label>Price <em>(editable)</em></label>
-                <span class="price-input">
-                  <span class="naira">₦</span>
-                  <input type="number" class="price-input-el" value="200" min="0" step="50" inputmode="numeric" aria-label="Price in naira for Other Snacks" />
-                </span>
-              </div>
-              <button class="btn btn-add add-to-cart" data-id="other-snacks">Add to Cart</button>
-            </div>
+            <button class="btn btn-add add-to-cart" data-id="other-snacks">Add to Cart</button>
           </div>
         </article>
 
@@ -216,7 +210,7 @@
   <section class="about" id="about">
     <div class="container about-grid">
       <div class="about-media">
-        <img src="assets/images/baker.svg" alt="Illustration of a baker presenting a fresh meat pie" width="800" height="600" loading="lazy" />
+        <img src="assets/images/bakery-pastry-display.jpg" alt="Assorted freshly baked pastries displayed in a bakery" width="800" height="600" loading="lazy" />
         <div class="about-badge">
           <span class="about-badge-num">100%</span>
           <span class="about-badge-txt">Freshly baked in Dutse</span>
@@ -226,12 +220,12 @@
         <p class="eyebrow">About Yummy Snacks</p>
         <h2 class="section-title">A little bakery with a big heart</h2>
         <p>Yummy Snacks is a homegrown bakery in Dutse, Jigawa State, born from a simple belief: good food puts people in a good mood. From our kitchen at Bullori, Ending of Third Gate, we bake every pie, doughnut and cake the way we'd make it for family — with fresh ingredients, generous portions and real care.</p>
-        <p>Whether you're grabbing a quick milky donut on the way to work, ordering a cake for a celebration, or treating the office to a snack box, we make it easy: browse the menu, set your prices, fill your cart and check out straight to our WhatsApp. We confirm, bake and deliver — fresh to your door.</p>
+        <p>Whether you're grabbing a quick milky donut on the way to work, ordering a cake for a celebration, or treating the office to a snack box, we make it easy: browse the menu, choose quantities, fill your cart and check out straight to our WhatsApp. We confirm availability and final prices with you before payment.</p>
         <ul class="about-list">
-          <li><span>✓</span> Baked fresh every morning</li>
-          <li><span>✓</span> Made-to-order cakes &amp; snack boxes</li>
-          <li><span>✓</span> Friendly delivery across Dutse</li>
-          <li><span>✓</span> Order in seconds on WhatsApp</li>
+          <li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Baked fresh every morning</li>
+          <li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Made-to-order cakes &amp; snack boxes</li>
+          <li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Friendly delivery across Dutse</li>
+          <li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Order in seconds on WhatsApp</li>
         </ul>
       </div>
     </div>
@@ -247,24 +241,24 @@
       </div>
       <div class="why-grid">
         <article class="why-card">
-          <div class="why-icon">🥐</div>
+          <div class="why-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18M5 13a7 7 0 0 1 14 0M6 17h12M8 20h8"/></svg></div>
           <h3>Freshly Baked Daily</h3>
           <p>Nothing sits around. Our pies and doughnuts are baked each morning so you always get them soft, warm and fragrant.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">🎨</div>
+          <div class="why-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5Z"/><path d="M7.5 10h.01M10 7.5h.01M14 7.5h.01M16.5 10h.01"/></svg></div>
           <h3>Made With Love</h3>
           <p>Every recipe is homemade and hand-finished — from the spiced meat pie filling to the glossy chocolate on our milky donuts.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">🛵</div>
+          <div class="why-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></div>
           <h3>Fast Local Delivery</h3>
           <p>Based at Bullori, Ending of Third Gate in Dutse, we deliver snacks and celebration cakes quickly across Jigawa State.</p>
         </article>
         <article class="why-card">
-          <div class="why-icon">💬</div>
+          <div class="why-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 9 9 0 0 1-4-.9L3 21l1.2-4.7a8.3 8.3 0 1 1 16.8-4.8Z"/></svg></div>
           <h3>Easy WhatsApp Orders</h3>
-          <p>Build your cart, fill in your details and send the full order to our WhatsApp in one tap. We confirm and you relax.</p>
+          <p>Build your cart, fill in your details and send the order to our WhatsApp in one tap. We'll reply with availability and the final amount before any payment.</p>
         </article>
       </div>
     </div>
@@ -272,7 +266,7 @@
 
   <!-- ===== Promo banner ===== -->
   <section class="promo">
-    <div class="promo-bg" style="background-image:url('assets/images/promo-bakery.svg')"></div>
+    <div class="promo-bg" style="background-image:url('assets/images/bakery-pastry-display.jpg')"></div>
     <div class="promo-overlay"></div>
     <div class="container promo-content">
       <p class="promo-eyebrow">Limited time treat</p>
@@ -292,22 +286,22 @@
       </div>
       <div class="contact-grid">
         <div class="contact-card">
-          <div class="contact-icon">📍</div>
+          <div class="contact-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
           <h3>Our Location</h3>
           <p>Bullori, Ending of Third Gate<br/>Dutse, Jigawa State, Nigeria</p>
         </div>
         <div class="contact-card">
-          <div class="contact-icon">📞</div>
+          <div class="contact-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></div>
           <h3>Call Us</h3>
           <p><a href="tel:08103522863">08103522863</a><br/>Mon – Sat · 8am – 8pm</p>
         </div>
         <div class="contact-card">
-          <div class="contact-icon">💬</div>
+          <div class="contact-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 9 9 0 0 1-4-.9L3 21l1.2-4.7a8.3 8.3 0 1 1 16.8-4.8Z"/></svg></div>
           <h3>WhatsApp Orders</h3>
           <p><a href="https://wa.me/2348103522863" target="_blank" rel="noopener">+234 810 352 2863</a><br/>Send your cart in one tap</p>
         </div>
         <div class="contact-card">
-          <div class="contact-icon">🍰</div>
+          <div class="contact-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 8h18v3H3zM7 8c-2.5-2.5 1-5 2.5-2.5L12 8l2.5-2.5C16 3 19.5 5.5 17 8"/></svg></div>
           <h3>Custom Orders</h3>
           <p>Cakes &amp; party snack boxes<br/>made to order — just ask!</p>
         </div>
@@ -344,14 +338,14 @@
       <div class="footer-col">
         <h4>Reach Us</h4>
         <p class="footer-line">Bullori, Ending of Third Gate, Dutse, Jigawa State</p>
-        <a href="tel:08103522863">📞 08103522863</a>
-        <a href="https://wa.me/2348103522863" target="_blank" rel="noopener">💬 WhatsApp +234 810 352 2863</a>
+        <a href="tel:08103522863"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg> 08103522863</a>
+        <a href="https://wa.me/2348103522863" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 9 9 0 0 1-4-.9L3 21l1.2-4.7a8.3 8.3 0 1 1 16.8-4.8Z"/></svg> WhatsApp +234 810 352 2863</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <p>© <span id="year"></span> Yummy Snacks. All rights reserved.</p>
-        <p>Made with 🩷 in Dutse, Jigawa State.</p>
+        <p>Made with care in Dutse, Jigawa State.</p>
       </div>
     </div>
   </footer>
@@ -366,25 +360,21 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
     <div class="cart-head">
       <h3>Your Cart</h3>
-      <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+      <button class="cart-close" id="cartClose" aria-label="Close cart"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="cart-body" id="cartBody">
       <p class="cart-empty" id="cartEmpty">Your cart is empty.<br/>Add some yummy snacks to get started!</p>
       <ul class="cart-items" id="cartItems"></ul>
     </div>
     <div class="cart-foot" id="cartFoot" hidden>
-      <div class="cart-total">
-        <span>Total</span>
-        <span id="cartTotal">₦0</span>
-      </div>
-      <button class="btn btn-gold btn-block" id="checkoutBtn">Proceed to Checkout</button>
+      <button class="btn btn-gold btn-block" id="checkoutBtn">Continue to Checkout</button>
     </div>
   </aside>
 
   <!-- ===== Checkout modal ===== -->
   <div class="modal-overlay" id="checkoutOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="modal-close" id="checkoutClose" aria-label="Close checkout">&times;</button>
+      <button class="modal-close" id="checkoutClose" aria-label="Close checkout"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       <h3 id="checkoutTitle" class="modal-title">Checkout</h3>
       <p class="modal-sub">Confirm your details and we'll send the full order to Yummy Snacks on WhatsApp.</p>
       <form id="checkoutForm" novalidate>
@@ -410,12 +400,9 @@
 
         <div class="order-summary" id="orderSummary"></div>
 
-        <div class="modal-total">
-          <span>Order Total</span>
-          <span id="modalTotal">₦0</span>
-        </div>
+        <p class="pricing-notice">Prices are confirmed after your order is received. Our team will contact you on WhatsApp to confirm product availability and the final amount before payment.</p>
         <button type="submit" class="btn btn-gold btn-block" id="placeOrderBtn">Place Order on WhatsApp</button>
-        <p class="form-note">By placing your order you'll be redirected to WhatsApp to confirm with Yummy Snacks.</p>
+        <p class="form-note">No payment is collected here. Please agree to the confirmed order and final amount before paying.</p>
       </form>
     </div>
   </div>

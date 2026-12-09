@@ -12,7 +12,6 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const formatNaira = (n) => "₦" + Number(n || 0).toLocaleString("en-NG");
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -44,21 +43,27 @@
       }
 
       const cards = $$(".product-card");
-      return data.reduce((items, item) => {
-        if (!item || typeof item.id !== "string") return items;
+      const items = data.reduce((validItems, item) => {
+        if (!item || typeof item.id !== "string") return validItems;
         const card = cards.find((candidate) => candidate.getAttribute("data-id") === item.id);
         const qty = Number(item.qty);
-        const price = Number(item.price);
-        if (!card || !Number.isInteger(qty) || qty < 1 || !Number.isFinite(price) || price < 0) return items;
-        items.push({
+        if (!card || !Number.isInteger(qty) || qty < 1) return validItems;
+        validItems.push({
           id: item.id,
           name: card.getAttribute("data-name") || "Snack",
-          price,
           qty,
           img: card.getAttribute("data-img") || "",
         });
-        return items;
+        return validItems;
       }, []);
+      if (raw && JSON.stringify(data) !== JSON.stringify(items)) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {
+          toast("Saved cart data could not be updated.");
+        }
+      }
+      return items;
     } catch {
       toast("Saved cart data could not be read.");
       return [];
@@ -79,10 +84,6 @@
     return cart.reduce((s, i) => s + i.qty, 0);
   }
 
-  function cartTotal() {
-    return cart.reduce((s, i) => s + i.qty * i.price, 0);
-  }
-
   function findItem(id) {
     return cart.find((i) => i.id === id);
   }
@@ -92,26 +93,17 @@
     return $(`.product-card[data-id="${id}"]`);
   }
 
-  function readCardPrice(card) {
-    const input = card ? $(".price-input-el", card) : null;
-    let v = parseFloat((input && input.value) || 0);
-    if (isNaN(v) || v < 0) v = 0;
-    return v;
-  }
-
   /* ---------- Add / update / remove ---------- */
   function addToCart(id) {
     const card = cardForId(id);
     if (!card) return;
     const name = card.getAttribute("data-name") || "Snack";
     const img = card.getAttribute("data-img") || "";
-    const price = readCardPrice(card);
     const existing = findItem(id);
     if (existing) {
       existing.qty += 1;
-      existing.price = price; // keep in sync with the editable field
     } else {
-      cart.push({ id, name, price, qty: 1, img });
+      cart.push({ id, name, qty: 1, img });
     }
     const saved = saveCart();
     updateCartUI();
@@ -152,7 +144,6 @@
     const empty = $("#cartEmpty");
     const list = $("#cartItems");
     const foot = $("#cartFoot");
-    const totalEl = $("#cartTotal");
     if (badge) badge.textContent = String(cartCount());
 
     if (!cart.length) {
@@ -164,28 +155,24 @@
       if (list) list.innerHTML = cart.map(renderCartItem).join("");
       if (foot) foot.hidden = false;
     }
-    if (totalEl) totalEl.textContent = formatNaira(cartTotal());
     renderCheckoutSummary();
   }
 
   function renderCartItem(item) {
-    const line = item.qty * item.price;
     const safeName = escapeHTML(item.name);
     return `
       <li class="cart-item" data-id="${escapeHTML(item.id)}">
         <img src="${escapeHTML(item.img)}" alt="${safeName}" width="64" height="64" />
         <div class="cart-item-info">
           <div class="cart-item-name">${safeName}</div>
-          <div class="cart-item-price">${formatNaira(item.price)} each</div>
         </div>
         <div class="cart-item-right">
           <div class="qty-controls">
-            <button class="qty-btn" data-act="dec" aria-label="Decrease ${safeName}">−</button>
+            <button class="qty-btn" data-act="dec" aria-label="Decrease ${safeName}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
             <span class="qty-val">${item.qty}</span>
-            <button class="qty-btn" data-act="inc" aria-label="Increase ${safeName}">+</button>
+            <button class="qty-btn" data-act="inc" aria-label="Increase ${safeName}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           </div>
-          <button class="cart-item-remove" data-act="remove">Remove</button>
-          <div class="cart-item-linetotal">${formatNaira(line)}</div>
+          <button class="cart-item-remove" data-act="remove" aria-label="Remove ${safeName}">Remove</button>
         </div>
       </li>`;
   }
@@ -212,8 +199,6 @@
     }
     closeCart();
     renderCheckoutSummary();
-    const modalTotal = $("#modalTotal");
-    if (modalTotal) modalTotal.textContent = formatNaira(cartTotal());
     $("#checkoutOverlay").classList.add("open");
     document.body.style.overflow = "hidden";
     setTimeout(() => { const n = $("#custName"); if (n) n.focus(); }, 250);
@@ -228,7 +213,7 @@
     if (!wrap) return;
     if (!cart.length) { wrap.innerHTML = ""; return; }
     const rows = cart.map((i) =>
-      `<div class="order-summary-row"><span>${escapeHTML(i.name)} × ${i.qty}</span><span>${formatNaira(i.qty * i.price)}</span></div>`
+      `<div class="order-summary-row"><span>${escapeHTML(i.name)}</span><span>Quantity: ${i.qty}</span></div>`
     ).join("");
     wrap.innerHTML = `<h4>Order Summary</h4>${rows}`;
   }
@@ -263,7 +248,7 @@
   /* ---------- WhatsApp order ---------- */
   function buildWhatsAppMessage(cust) {
     const lines = [];
-    lines.push("*YUMMY SNACKS — NEW ORDER* 🧁");
+    lines.push("*YUMMY SNACKS — NEW ORDER*");
     lines.push("");
     lines.push("*Customer Details*");
     lines.push(`Name: ${cust.name}`);
@@ -274,15 +259,15 @@
     lines.push("");
     lines.push("*Order*");
     cart.forEach((i, idx) => {
-      lines.push(`${idx + 1}. ${i.name} × ${i.qty} — ${formatNaira(i.price)} each = ${formatNaira(i.qty * i.price)}`);
+      lines.push(`${idx + 1}. ${i.name} — Quantity: ${i.qty}`);
     });
-    lines.push("");
-    lines.push(`*Order Total: ${formatNaira(cartTotal())}*`);
     lines.push("");
     lines.push("*Instructions*");
     lines.push(cust.instructions ? cust.instructions : "None");
     lines.push("");
-    lines.push("— Sent from the Yummy Snacks website");
+    lines.push("Prices are confirmed after your order is received. Our team will contact you on WhatsApp to confirm product availability and the final amount before payment.");
+    lines.push("");
+    lines.push("Sent from the Yummy Snacks website");
     return lines.join("\n");
   }
 
@@ -350,6 +335,88 @@
     links.classList.toggle("open", isOpen);
     ham.classList.toggle("open", isOpen);
     ham.setAttribute("aria-expanded", String(isOpen));
+    ham.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  }
+
+  /* ---------- Featured carousel ---------- */
+  function setupCarousel() {
+    const carousel = $("#heroSlides");
+    const slides = $$(".hero-slide", carousel);
+    const dots = $$("#heroDots .hero-dot");
+    const pauseButton = $("#heroPause");
+    if (!carousel || slides.length < 2 || dots.length !== slides.length) return;
+
+    let activeIndex = 0;
+    let paused = false;
+    let hovered = false;
+    let focused = false;
+    let timer;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        slide.inert = !active;
+      });
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(() => {
+        if (!hovered && !focused && !document.hidden) showSlide(activeIndex + 1);
+      }, 4500);
+    }
+
+    $("#heroPrevious").addEventListener("click", () => { showSlide(activeIndex - 1); startTimer(); });
+    $("#heroNext").addEventListener("click", () => { showSlide(activeIndex + 1); startTimer(); });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => { showSlide(i); startTimer(); }));
+    pauseButton.addEventListener("click", () => {
+      paused = !paused;
+      pauseButton.classList.toggle("is-paused", paused);
+      pauseButton.setAttribute("aria-pressed", String(paused));
+      pauseButton.setAttribute("aria-label", paused ? "Resume slideshow" : "Pause slideshow");
+      startTimer();
+    });
+
+    carousel.parentElement.addEventListener("mouseenter", () => { hovered = true; });
+    carousel.parentElement.addEventListener("mouseleave", () => { hovered = false; });
+    carousel.parentElement.addEventListener("focusin", () => { focused = true; });
+    carousel.parentElement.addEventListener("focusout", (event) => {
+      focused = carousel.parentElement.contains(event.relatedTarget);
+    });
+
+    let touchStartX = null;
+    carousel.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener("touchend", (event) => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) >= 45) {
+        showSlide(activeIndex + (distance < 0 ? 1 : -1));
+        startTimer();
+      }
+      touchStartX = null;
+    }, { passive: true });
+
+    $$(".hero-slide [data-carousel-filter]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const filter = link.getAttribute("data-carousel-filter");
+        const chip = $(`#filterChips .chip[data-filter="${filter}"]`);
+        if (chip) chip.click();
+      });
+    });
+
+    document.addEventListener("visibilitychange", startTimer);
+    startTimer();
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -456,6 +523,7 @@
     });
 
     setupReveal();
+    setupCarousel();
     updateCartUI();
   }
 
